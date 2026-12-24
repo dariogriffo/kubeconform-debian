@@ -1,0 +1,17 @@
+Source: kubeconform
+Section: devel
+Priority: optional
+Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Homepage: https://github.com/yannh/kubeconform
+Package: kubeconform
+Version: kubeconform_VERSION-BUILD_VERSION~griffo
+Architecture: SUPPORTED_ARCHITECTURES
+Description: fast Kubernetes manifest validator with Custom Resource support
+ kubeconform checks Kubernetes YAML and JSON manifests against the JSON
+ schemas of a chosen Kubernetes version, in parallel, and reports invalid or
+ unknown resources. Schema locations are configurable, so Custom Resources
+ (CRDs) and fully offline validation are supported, and results can be printed
+ as text, JSON, JUnit or TAP for CI pipelines.
+ .
+ The command is kubeconform, a single static Go binary. By default schemas are
+ downloaded over HTTPS on demand; use -cache to keep them on disk.

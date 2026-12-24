@@ -1,0 +1,20 @@
+kubeconform (FULL_VERSION) stable; urgency=low
+
+  ## v0.8.0 (2026-06-04)
+
+  - openapi2jsonschema rewritten in Go (#357).
+  - Read resources from multiple workers (#354).
+  - Small fixes, better sanitization (#359).
+  - Update dependencies, build from vendored dependencies (#358).
+  - Avoid a panic when a schema document decodes to null (#356).
+  - Duration validation uses the strfmt package (#348).
+
+  ## v0.7.0 (2025-05-12)
+
+  - Support for the duration format (#328).
+  - Invalid JSON is no longer considered an error (#327).
+  - jsonschema library updated to v6 (#324).
+  - Tests for caching of references and for the HTTP loader (#325, #326).
+
+  Older entries have been trimmed. The complete upstream changelog lives at
+  https://github.com/yannh/kubeconform/releases

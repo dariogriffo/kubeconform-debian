@@ -1,0 +1,44 @@
+#!/usr/bin/make -f
+DEB_HOST_ARCH ?= $(shell dpkg-architecture -qDEB_HOST_ARCH)
+KUBECONFORM_VERSION := $(shell dpkg-parsechangelog -S Version | sed 's/[-~].*//')
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+override_dh_auto_build:
+	@arch="$(DEB_HOST_ARCH)"; \
+	case "$$arch" in \
+		amd64)       KC_RELEASE="kubeconform-linux-amd64" ;; \
+		arm64)       KC_RELEASE="kubeconform-linux-arm64" ;; \
+		armhf|armel) KC_RELEASE="kubeconform-linux-armv6" ;; \
+		*) echo "Unsupported architecture: $$arch"; exit 1 ;; \
+	esac; \
+	echo "Downloading $$KC_RELEASE for v$(KUBECONFORM_VERSION)..."; \
+	wget -q "https://github.com/yannh/kubeconform/releases/download/v$(KUBECONFORM_VERSION)/$$KC_RELEASE.tar.gz"; \
+	mkdir -p "$$KC_RELEASE"; \
+	tar -xf "$$KC_RELEASE.tar.gz" -C "$$KC_RELEASE"; \
+	rm -f "$$KC_RELEASE.tar.gz"; \
+	[ -f "$$KC_RELEASE/kubeconform" ] || { echo "Unexpected tarball layout: $$KC_RELEASE/kubeconform not found"; exit 1; }; \
+	echo "$$KC_RELEASE" > .kc_release_name
+
+override_dh_auto_install:
+	@KC_RELEASE=$$(cat .kc_release_name); \
+	install -D -m 755 "$$KC_RELEASE/kubeconform" debian/kubeconform/usr/bin/kubeconform
+
+override_dh_auto_test:
+
+override_dh_auto_clean:
+	@if [ -f .kc_release_name ]; then \
+		KC_RELEASE=$$(cat .kc_release_name); \
+		rm -rf "$$KC_RELEASE" .kc_release_name || true; \
+	fi
+
+# Upstream's Go binary is static and ships its debug info; dwz chokes on
+# Go's compressed DWARF and there is nothing to strip or scan for shlibs.
+override_dh_dwz:
+
+override_dh_strip:
+
+override_dh_shlibdeps:
